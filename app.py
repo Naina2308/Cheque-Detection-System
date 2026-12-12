@@ -6,6 +6,14 @@ import cv2
 import numpy as np
 from transformers import TrOCRProcessor, VisionEncoderDecoderModel
 import torch
+
+# Streamlit's source watcher can inspect Torch internals and emit a benign warning.
+if hasattr(torch, "classes"):
+    try:
+        torch.classes.__path__ = []
+    except Exception:
+        pass
+
 import shutil
 import re
 from word2number import w2n
@@ -75,9 +83,18 @@ def format_date(raw):
 
 
 # ------------------- Setup Models ---------------------
-model = YOLO(YOLO_MODEL_PATH)
-processor = TrOCRProcessor.from_pretrained("microsoft/trocr-base-handwritten")
-trocr_model = VisionEncoderDecoderModel.from_pretrained("microsoft/trocr-base-handwritten")
+@st.cache_resource(show_spinner="Loading the cheque detection model...")
+def load_yolo_model():
+    return YOLO(YOLO_MODEL_PATH)
+
+@st.cache_resource(show_spinner="Loading the text recognition model...")
+def load_trocr_models():
+    processor = TrOCRProcessor.from_pretrained("microsoft/trocr-base-handwritten")
+    model = VisionEncoderDecoderModel.from_pretrained("microsoft/trocr-base-handwritten")
+    return processor, model
+
+model = load_yolo_model()
+processor, trocr_model = load_trocr_models()
 
 # Cleanup output dir
 if os.path.exists(OUTPUT_DIR):
