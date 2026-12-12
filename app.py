@@ -1,4 +1,7 @@
 import streamlit as st
+
+st.set_page_config(page_title="Cheque OCR", layout="wide")
+
 from ultralytics import YOLO
 from PIL import Image
 import os
@@ -102,7 +105,6 @@ if os.path.exists(OUTPUT_DIR):
 os.makedirs(OUTPUT_DIR)
 
 # ------------------- Streamlit UI ---------------------
-st.set_page_config(page_title="Cheque OCR", layout="wide")
 st.title("🧾 Cheque Field Detection + TrOCR")
 st.caption("Developed by naina2308")
 
