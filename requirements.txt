@@ -1,0 +1,8 @@
+streamlit==1.45.1
+ultralytics==8.3.50
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+Pillow==11.0.0
+torch==2.5.1
+transformers==4.46.3
+word2number==1.1
